@@ -18,7 +18,7 @@
       --border: rgba(255, 255, 255, 0.14);
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -204,7 +204,7 @@
     <canvas class="xmas-canvas" id="xmasTreeCanvas"></canvas>
 
     <div class="fs-top">
-      <div class="fs-badge" id="xmasBadge">🎄 圣诞夜快乐</div>
+      <div class="fs-badge" id="xmasBadge">🎄 圣诞快乐</div>
       <div class="fs-theme-bar" id="xmasThemeBar" aria-label="选择圣诞树颜色"></div>
     </div>
 
@@ -219,15 +219,13 @@
 
   <script>
     const XMAS_CONFIG = {
-      // 可选：同目录放 bgm.mp3 或 bgm2.mp3，留空或不存在时自动静默不影响动画
       bgmSrc: "",
       bgmVolume: 0.35,
       eveDate: "12-24",
       dayDate: "12-25",
       eveBadge: "🎄 圣诞夜快乐",
       dayBadge: "🎄 圣诞快乐",
-      eveMessage: "圣诞夜快乐呀知叙哥哥！愿漫天星光与极光都为你亮起，今晚也要被温柔与欢喜包围，记得早点休息哦🎄✨",
-      dayMessage: "圣诞快乐呀知叙哥哥！愿漫天星光与极光都为你亮起，今晚也要被温柔与欢喜包围，记得早点休息哦🎄✨",
+      greeting: "祝各位老师、哥哥们圣诞节快乐",
       codeLines: [
         "xmas.js —",
         "",
@@ -347,7 +345,7 @@
       const label = isEve ? XMAS_CONFIG.eveBadge : XMAS_CONFIG.dayBadge;
       return {
         badge: `${year}/${mmdd.replace("-", "/")} · ${label}`,
-        message: isEve ? XMAS_CONFIG.eveMessage : XMAS_CONFIG.dayMessage
+        message: XMAS_CONFIG.greeting
       };
     }
 
